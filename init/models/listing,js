@@ -1,0 +1,29 @@
+const mongoose = require("mongoose");
+const schema = mongoose.Schema;
+
+const listingschema = new schema({
+  title: String,
+  description: String,
+  image: {
+    url: String
+  },
+  location: String,
+  state: String,              // ✅ New: State
+  country: String,
+  deity: String,              // ✅ New: Deity
+  established: String,        // ✅ New: Established year
+  rating: Number,             // ✅ New: Rating (e.g., 4.8)
+  visitorsPerYear: String,    // ✅ New: Visitors per year (e.g., "30 million+")
+  nearestAirport: String,
+  nearestRailwayStation: String,
+  timings: String,
+  entryFee: String,
+  bestTimeToVisit: String,
+  iframeEmbedCode: String,
+  nearestTemples: [String],
+  history:String,
+  link:String,
+});
+
+const Listing = mongoose.model("Listing", listingschema);
+module.exports = Listing;

@@ -1,0 +1,158 @@
+<% layout("/layouts/boiler") %>
+<head>
+  <title>Plan Your Pilgrimage</title>
+  <style>
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom, #f5f7fa, #e4ecf7);
+  margin: 0;
+  padding: 0 2rem 2rem 2rem; /* Removed top padding */
+  color: #333;
+}
+
+
+    h2 {
+      text-align: center;
+      color: #2e3b55;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section {
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .section:hover {
+      transform: scale(1.01);
+    }
+
+    h3 {
+      color: #1d3557;
+      margin-top: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      background-color: #1d8348;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #145a32;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      line-height: 1.7;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .purple-btn {
+      background-color: #6f42c1;
+    }
+
+    .purple-btn:hover {
+      background-color: #5a32a3;
+    }
+  </style>
+</head>
+<body>
+    <%- include("./includes/navbar") %>
+  <h2>🛕 Plan Your Pilgrimage</h2>
+
+  <div class="section">
+    <h3>📅 Itinerary Builder</h3>
+    <p>Create your personalized pilgrimage journey by selecting temples and organizing your day-wise schedule.</p>
+    <a href="/listings" class="btn">Start Planning</a>
+  </div>
+
+  
+
+  <div class="section">
+    <h3>🧳 Travel Tips</h3>
+    <ul>
+      <li>🧥 Wear traditional or modest attire</li>
+      <li>🕯️ Carry offerings like coconuts and flowers</li>
+      <li>💧 Keep hydrated – carry a water bottle</li>
+      <li>🗣️ Learn a few Telugu or Hindi phrases</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>🛤️ Popular Pilgrimage Routes</h3>
+    <p><strong>🚩 Pancharama Kshetras (Andhra Pradesh):</strong><br>
+      Amaravati → Bhimavaram → Samarlakota → Palakollu → Draksharamam
+    </p>
+    <p><strong>🕉️ Navagraha Temples Circuit (Tamil Nadu):</strong><br>
+      Suryanar Koil → Thingalur → Alangudi → Kanjanoor → Thirunallar → Vaitheeswaran Koil → Thiruvenkadu → Keezhperumpallam → Thirunageswaram
+    </p>
+  </div>
+
+  <div class="section">
+    <h3>📞 Emergency Contacts</h3>
+    <ul>
+      <li><strong>Local Police:</strong> 100</li>
+      <li><strong>Medical Help:</strong> 108</li>
+      <li><strong>Temple Office:</strong> +91-XXXXXXXXXX</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>📝 Share Your Pilgrimage Story</h3>
+    <p>Inspire others with your spiritual journey, memorable moments, and lessons learned along the way.</p>
+    <a href="/submit-journey" class="btn purple-btn">Share Now</a>
+  </div>
+<!-- Footer Section -->
+<footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h5>About Us</h5>
+          <p>Your trusted guide for planning spiritual journeys.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Temples</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Follow Us</h5>
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <p class="mt-3">© 2025 TempleTrack. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

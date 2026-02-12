@@ -1,0 +1,127 @@
+<% layout("/layouts/boiler") %>
+<body>
+  <%- include("./includes/navbar.ejs")%>
+
+  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT">
+    <div class="new">
+      <h2>Edit Your Listing</h2>
+
+      <!-- Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Title:</label>
+        <input type="text" class="form-control" id="title" name="listing[title]" value="<%= listing.title %>">
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <input type="text" class="form-control" id="description" name="listing[description]" value="<%= listing.description %>">
+      </div>
+
+      <!-- Image URL -->
+      <div class="mb-3">
+        <label for="image" class="form-label">Image URL:</label>
+        <input type="text" class="form-control" id="image" name="listing[image][url]" value="<%= listing.image?.url %>">
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label for="location" class="form-label">Location:</label>
+        <input type="text" class="form-control" id="location" name="listing[location]" value="<%= listing.location %>">
+      </div>
+
+      <!-- State -->
+      <div class="mb-3">
+        <label for="state" class="form-label">State:</label>
+        <input type="text" class="form-control" id="state" name="listing[state]" value="<%= listing.state %>">
+      </div>
+
+      <!-- Country -->
+      <div class="mb-3">
+        <label for="country" class="form-label">Country:</label>
+        <input type="text" class="form-control" id="country" name="listing[country]" value="<%= listing.country %>">
+      </div>
+
+      <!-- Deity -->
+      <div class="mb-3">
+        <label for="deity" class="form-label">Deity:</label>
+        <input type="text" class="form-control" id="deity" name="listing[deity]" value="<%= listing.deity %>">
+      </div>
+
+      <!-- Established -->
+      <div class="mb-3">
+        <label for="established" class="form-label">Established:</label>
+        <input type="text" class="form-control" id="established" name="listing[established]" value="<%= listing.established %>">
+      </div>
+
+      <!-- Rating -->
+      <div class="mb-3">
+        <label for="rating" class="form-label">Rating:</label>
+        <input type="number" class="form-control" id="rating" name="listing[rating]" min="0" max="5" step="0.1" value="<%= listing.rating %>">
+      </div>
+
+      <!-- Visitors Per Year -->
+      <div class="mb-3">
+        <label for="visitorsPerYear" class="form-label">Visitors Per Year:</label>
+        <input type="text" class="form-control" id="visitorsPerYear" name="listing[visitorsPerYear]" value="<%= listing.visitorsPerYear %>">
+      </div>
+
+      <!-- Nearest Airport -->
+      <div class="mb-3">
+        <label for="nearestAirport" class="form-label">Nearest Airport:</label>
+        <input type="text" class="form-control" id="nearestAirport" name="listing[nearestAirport]" value="<%= listing.nearestAirport %>">
+      </div>
+
+      <!-- Nearest Railway Station -->
+      <div class="mb-3">
+        <label for="nearestRailwayStation" class="form-label">Nearest Railway Station:</label>
+        <input type="text" class="form-control" id="nearestRailwayStation" name="listing[nearestRailwayStation]" value="<%= listing.nearestRailwayStation %>">
+      </div>
+
+      <!-- Timings -->
+      <div class="mb-3">
+        <label for="timings" class="form-label">Timings:</label>
+        <input type="text" class="form-control" id="timings" name="listing[timings]" value="<%= listing.timings %>">
+      </div>
+
+      <!-- Entry Fee -->
+      <div class="mb-3">
+        <label for="entryFee" class="form-label">Entry Fee:</label>
+        <input type="text" class="form-control" id="entryFee" name="listing[entryFee]" value="<%= listing.entryFee %>">
+      </div>
+
+      <!-- Best Time to Visit -->
+      <div class="mb-3">
+        <label for="bestTimeToVisit" class="form-label">Best Time to Visit:</label>
+        <input type="text" class="form-control" id="bestTimeToVisit" name="listing[bestTimeToVisit]" value="<%= listing.bestTimeToVisit %>">
+      </div>
+
+      <!-- Map Embed Code -->
+      <div class="mb-3">
+        <label for="iframeEmbedCode" class="form-label">Map Embed Iframe:</label>
+        <textarea class="form-control" id="iframeEmbedCode" name="listing[iframeEmbedCode]" rows="3"><%= listing.iframeEmbedCode %></textarea>
+      </div>
+
+      <!-- Temple History -->
+      <div class="mb-3">
+        <label for="history" class="form-label">Temple History:</label>
+        <textarea class="form-control" id="history" name="listing[history]" rows="4"><%= listing.history %></textarea>
+      </div>
+
+      <!-- Official Link -->
+      <div class="mb-3">
+        <label for="link" class="form-label">Official Page Link:</label>
+        <input type="url" class="form-control" id="link" name="listing[link]" value="<%= listing.link %>">
+      </div>
+
+      <!-- Nearest Temples (comma-separated) -->
+      <div class="mb-3">
+        <label for="nearestTemples" class="form-label">Nearest Temples (comma-separated):</label>
+        <input type="text" class="form-control" id="nearestTemples" name="listing[nearestTemples]" value="<%= listing.nearestTemples?.join(', ') %>">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</body>
+</html>

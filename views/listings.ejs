@@ -1,0 +1,102 @@
+<% layout("/layouts/boiler") %>
+
+<body>
+  <%- include("./includes/navbar.ejs")%>
+  <br>
+
+  <div class="container text-center position-relative">
+    <!-- Background Image with Overlay -->
+    <div class="position-relative">
+      <img class="homeimg w-100" src="https://thumbs.dreamstime.com/z/collage-dei-monumenti-india-83365026.jpg" 
+           alt="Temple Collage" style="width: 100%; max-height: 500px; object-fit: cover; filter: brightness(50%);">
+      
+      <!-- Overlay Text -->
+      <div class="position-absolute top-50 start-50 translate-middle text-white">
+        <h1 class="fw-bold">TempleTrack</h1>
+        <p class="lead">Your Spiritual Journey Starts Here</p>
+      </div>
+    </div>
+
+    <br><br><br><br>
+
+    <!-- Title -->
+    <h2>Featured Temples</h2>
+    <br><br>
+
+   <!-- Temple Listings Grid -->
+   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% alllist.forEach(list => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <a href="/listings/<%= list._id %>">
+            <img src="<%= list.image.url %>" class="card-img-top" alt="<%= list.title %>" 
+                 style="height:200px; object-fit:cover;">
+          </a>
+          <div class="card-body">
+            <h5 class="card-title"><%= list.title %></h5>
+            <p class="card-text"><%= list.description %></p>
+            <p class="card-text">📍 <%= list.location %>, <%= list.country %></p>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+    <!-- Optional View All Button -->
+    <div class="mt-4">
+      <a href="/listings" class="btn btn-primary">View All Temples</a>
+    </div>
+    
+
+  <br><br><br><br><br>
+
+  <!-- Plan Your Pilgrimage Section -->
+  <h2 class="text-center mb-5">🛤 Plan Your Pilgrimage</h2>
+  <br><br>
+  <div class="container d-flex justify-content-center">
+    <div class="row row-cols-1 row-cols-md-3 gx-5 gy-4 text-center">
+      <div class="col d-flex flex-column align-items-center">
+        <img src="https://www.freeiconspng.com/uploads/road-direction-icon-20.png" alt="Route" style="width: 180px; height: 180px; object-fit: contain;">
+        <h5 class="mt-3">Route & Directions</h5>
+      </div>
+      <div class="col d-flex flex-column align-items-center">
+        <img src="https://th.bing.com/th/id/OIP.KizbDBZKjvohlwtfdffD_AAAAA?rs=1&pid=ImgDetMain" alt="Accommodation" style="width: 180px; height: 180px; object-fit: contain;">
+        <h5 class="mt-3">Nearby Accommodation</h5>
+      </div>
+      <div class="col d-flex flex-column align-items-center">
+        <img src="https://specialeventsdubai.com/wp-content/uploads/2019/12/Special-Events-Logo.png" alt="Events" style="width: 180px; height: 180px; object-fit: contain;">
+        <h5 class="mt-3">Special Events & Festivals</h5>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h5>About Us</h5>
+          <p>Your trusted guide for planning spiritual journeys.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Temples</a></li>
+            <li><a href="#" class="text-white text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5>Follow Us</h5>
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <p class="mt-3">© 2025 TempleTrack. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FontAwesome for Social Icons -->
+  <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+</body>

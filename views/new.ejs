@@ -1,0 +1,37 @@
+<% layout("/layouts/boiler") %>
+
+<body>
+  <%- include("./includes/navbar.ejs")%>
+    <form method="POST" action="/listings">
+        <div class="new">
+        <h2>create a new Listing</h2>
+        <div class="mb-3">
+            <label for="title" class="form-label">Title:</label>
+            <input type="text" class="form-control" id="title" aria-describedby="emailHelp" name="listing[title]">
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label" name="listing[des]">Description:</label>
+            <input type="text" class="form-control" id="description" aria-describedby="emailHelp">
+          </div>
+          <div class="mb-3">
+            <label for="image" class="form-label" name="listing[image]">Image:</label>
+            <input type="image" class="form-control" id="image" aria-describedby="emailHelp">
+          </div>
+          <div class="mb-3">
+            <label for="price" class="form-label" name="listing[price]">price:</label>
+            <input type="number" class="form-control" id="price" aria-describedby="emailHelp">
+          </div>
+          <div class="mb-3">
+            <label for="location" class="form-label" name="listing[loc]">location:</label>
+            <input type="text" class="form-control" id="location" aria-describedby="emailHelp">
+          </div>
+          <div class="mb-3">
+            <label for="country" class="form-label" name="listing[country]">country:</label>
+            <input type="text" class="form-control" id="country" aria-describedby="emailHelp">
+          </div>
+        <button>Submit
+        </button>
+    </div>
+        
+    </form>
+</body>

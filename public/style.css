@@ -1,0 +1,91 @@
+
+.navbar{
+    height:60px;
+    font-weight: bold;
+    font-size: medium;
+}
+.navbar-brand{
+    color:rgb(212, 67, 67);
+    font-size:30px;
+}
+.nav-link{
+    color: black !important;
+    
+}
+.card{
+    border: none !important;
+    margin: 2rem !important;
+}
+.card-img-top{
+    
+    display: flex;
+    display: block; margin: 0 auto; max-width: 100%; height: auto;
+    border-radius: 1rem !important;
+    width:20rem !important;
+    height: 15rem !important;
+    object-fit: cover !important;
+}
+.card-text{
+    color:black !important;
+}
+.new{
+    margin-right:30rem;
+    margin-left:30rem;
+    background-color:whitesmoke;
+}
+
+.homeimg{
+    height:5%
+}
+.center-wrapper {
+    min-height: calc(100vh - 60px); /* Adjust if your navbar is taller/shorter */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .nearest-temples-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 1rem;
+  }
+  
+  .temple-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 18rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .temple-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+  
+  .temple-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .temple-card-body {
+    padding: 1rem;
+  }
+  
+  .temple-card-body h4 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .temple-card-body p {
+    margin: 0.25rem 0;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  

@@ -1,0 +1,159 @@
+<% layout("/layouts/boiler") %>
+
+<body style="margin: 0; padding: 0; background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+  <%- include("./includes/navbar") %>
+
+  <!-- Page Content -->
+  <div style="display: flex; flex-direction: column; align-items: center; padding: 2rem;">
+    <a href="/explore" style="margin-bottom: 1rem; text-decoration: none;">← Back to Explore</a>
+    
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap; max-width: 1200px; width: 100%;">
+      <!-- Left Section: Temple Image and Info -->
+      <div style="flex: 1; min-width: 300px;">
+        <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <% if (data.image && data.image.url) { %>
+            <img src="<%= data.image.url %>" alt="<%= data.title %>" style="width: 100%; height: auto; object-fit: cover;">
+          <% } else { %>
+            <img src="/images/placeholder.jpg" alt="No image available" style="width: 100%; height: auto; object-fit: cover;">
+          <% } %>
+          
+
+          <div style="padding: 1rem;">
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.5rem; color: #333;"><%= data.title %></h2>
+            <p style="margin: 0; color: #666;"><strong>📍</strong> <%= data.location %></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section: Temple Details -->
+      <div style="flex: 1; min-width: 300px;">
+        <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+          <h2 style="margin-bottom: 1rem; font-size: 1.5rem; color: #333;"><%= data.title %></h2>
+          <p><strong>📍 Location:</strong> <%= data.location %></p>
+          <p><strong>🛕 Deity:</strong> <%= data.deity %></p>
+          <p><strong>⭐ Rating:</strong> <%= data.rating %> / 5</p>
+          <p><strong>⏰ Timings:</strong> <%= data.timings || "Not available" %></p>
+          <p><strong>🎫 Entry Fee:</strong> <%= data.entryFee || "Free" %></p>
+          <p><strong>📅 Best Time to Visit:</strong> <%= data.bestTimeToVisit || "Year-round" %></p>
+        </div>
+      </div>
+    </div>
+    <div style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 2rem;margin-left: 7rem; margin-right: 5rem">
+      <h3 style="margin-bottom: 1rem; font-size: 24px; color: #2c3e50;">Temple History</h3>
+      <p style="color: #555; line-height: 1.6; font-size: 16px;">
+         <%= data.history || "This temple has a rich history that dates back to ancient times. The temple is known for its significant role in the cultural and spiritual life of the region. Legend has it that... [provide details of history, significant events, and religious importance]." %>
+      </p>
+   </div>
+   
+   <!-- Additional Info (Transport) -->
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 2rem; max-width: 1000px;">
+  
+  <!-- Nearest Airport -->
+  <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 280px;">
+    <h4 style="margin-bottom: 0.5rem;">✈️ Nearest Airport</h4>
+    <p style="color: #555;"><strong><%= data.nearestAirport %></strong><% if (data.airportDistance) { %> – <%= data.airportDistance %> away<% } %></p>
+  </div>
+
+  <!-- Nearest Railway -->
+  <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 280px;">
+    <h4 style="margin-bottom: 0.5rem;">🚆 Nearest Railway</h4>
+    <p style="color: #555;"><strong><%= data.nearestRailwayStation %></strong></p>
+  </div>
+
+  <!-- Local Transport -->
+  <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 280px;">
+    <h4 style="margin-bottom: 0.5rem;">🚌 Local Transport</h4>
+    <p style="color: #555;"><%= data.localTransport || "Available via rickshaws, taxis, and local buses" %></p>
+  </div>
+</div>
+
+<!-- Official Page Link -->
+<div style="margin-top: 1.5rem; text-align: center;">
+  <p style="margin-bottom: 0.25rem;">For more details, visit the official page:</p>
+  <a href="<%= data.link %>" target="_blank" rel="noopener noreferrer" 
+     style="display: inline-block; background-color: #007BFF; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s;">
+    🔗 Click here
+  </a>
+</div>
+
+
+    <br><br>
+    <p style="font-size: 30px; font-weight: bold; text-align: center;">Nearest Temples</p>
+
+    <div class="nearest-temples-section" style="display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 1.0rem; margin-top: 2rem; max-width: 1000px; width: 100%;">
+      <% nearestTempleObjects.forEach((temple) => { %>
+        <div class="temple-card" style="background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); width: 250px; text-align: center;">
+          <a href="/listings/<%= temple._id %>">
+            <img src="<%= temple.image?.url || '/default-temple.jpg' %>" alt="<%= temple.title %>" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+          </a>
+          <div class="temple-card-body" style="margin-top: 1rem;">
+            <h4 style="font-size: 1rem; color: #333;"><%= temple.title %></h4>
+            <p style="font-size: 0.9rem; color: #666;">📍 <%= temple.location %>, <%= temple.state %></p>
+            <p style="font-size: 0.9rem; color: #666;">🛕 <%= temple.deity %></p>
+            <p style="font-size: 0.9rem; color: #666;">⭐ <%= temple.rating %> / 5</p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    
+
+    <br><br>
+    <h2 style="font-size: 1.2rem; color: #333;">📍 Temple Location on Map</h2>
+    <div style="margin-top: 3rem; max-width: 900px; width: 100%; text-align: center;">
+      <div style="border: 2px solid #ccc; border-radius: 12px; overflow: hidden;">
+        <%- data.iframeEmbedCode %>
+      </div>
+    </div>
+   
+   
+    <!-- Directions Link -->
+<div style="margin-top: 2rem; max-width: 1000px; width: 100%; text-align: center;">
+  <p style="color: #555;">Need directions? Find the temple on Google Maps:</p>
+  <a href="https://www.google.com/maps?q=<%= data.location %>" target="_blank" 
+     style="display: inline-block; background-color: #007BFF; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: bold;">
+    Get Directions
+  </a>
+</div>
+<!-- Visitor Reviews Section -->
+<div style="margin-top: 2rem; background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 1000px;">
+  <h3 style="margin-bottom: 1rem; font-size: 24px; color: #2c3e50;">📝 Visitor Reviews</h3>
+  
+  <!-- Submit Review Form -->
+  <form action="/listings/<%= data._id %>/reviews" method="POST">
+    <textarea name="reviewText" placeholder="Write your review..." style="width: 100%; height: 150px; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;" required></textarea>
+    <input type="number" name="rating" min="1" max="5" placeholder="Rate (1-5)" style="width: 100px; padding: 0.5rem; border-radius: 8px; margin-bottom: 1rem;" required />
+    <button type="submit" style="background-color: #007BFF; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold;">
+      Submit Review
+    </button>
+  </form>
+
+  <!-- Display Existing Reviews -->
+  <% if (data.reviews && data.reviews.length > 0) { %>
+    <div style="margin-top: 2rem;">
+      <% data.reviews.forEach(review => { %>
+        <div style="border-top: 1px solid #eee; padding-top: 1rem; margin-top: 1rem;">
+          <p style="margin: 0; color: #444;"><strong>⭐ <%= review.rating %> / 5</strong></p>
+          <p style="margin: 0.3rem 0; color: #555;"><%= review.reviewText %></p>
+          <p style="font-size: 0.85rem; color: #888;">🕒 <%= new Date(review.createdAt).toLocaleDateString() %></p>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p style="margin-top: 1rem; color: #888;">No reviews yet. Be the first to share your thoughts!</p>
+  <% } %>
+</div>
+
+<!-- Social Media Share Section -->
+<div style="margin-top: 2rem; text-align: center;">
+  <p style="color: #555;">Share this temple with your friends!</p>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=<%= data.link %>" target="_blank" style="margin: 0 1rem;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/1200px-Facebook_f_logo_%282019%29.svg.png" alt="Facebook" style="width: 30px; height: 30px;">
+  </a>
+ 
+  <a href="https://www.instagram.com/" target="_blank" style="margin: 0 1rem;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/1200px-Instagram_logo_2022.svg.png" alt="Instagram" style="width: 30px; height: 30px;">
+  </a>
+</div>
+
+  </div>
+</body>

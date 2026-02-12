@@ -1,0 +1,55 @@
+<% layout("/layouts/boiler") %>
+
+<body>
+  <%- include("./includes/navbar.ejs")%>
+  <br>
+
+  <div class="container text-center">
+    <!-- Page Header -->
+    <h2 class="fw-bold mb-4">All Temples</h2>
+    <p class="lead">Explore the divine heritage across India</p>
+    <br>
+
+    <!-- Search Bar -->
+    <form class="mb-4" method="GET" action="/listings">
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Search temples by name or location..." 
+          name="q" 
+          value="<%= typeof query !== 'undefined' ? query : '' %>">
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+      </div>
+    </form>
+
+    <!-- Temple Listings Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <% alllist.forEach(list => { %>
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <a href="/listings/<%= list._id %>">
+              <img src="<%= list.image.url %>" class="card-img-top" alt="<%= list.title %>" 
+                   style="height:200px; object-fit:cover;">
+            </a>
+            <div class="card-body">
+              <h5 class="card-title"><%= list.title %></h5>
+              <p class="card-text"><%= list.description %></p>
+              <p class="card-text">📍 <%= list.location %>, <%= list.country %></p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+    
+    <br><br>
+    <a href="/" class="btn btn-outline-primary">← Back to Home</a>
+  </div>
+
+  <!-- Optional Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p>© 2025 TempleTrack. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
